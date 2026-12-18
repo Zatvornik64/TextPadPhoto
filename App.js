@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { AppLoading } from 'expo'
 import { Provider } from 'react-redux'
 import { AppNavigation } from './src/navigation/AppNavigation'
 import { initLoading } from './src/initLoading'

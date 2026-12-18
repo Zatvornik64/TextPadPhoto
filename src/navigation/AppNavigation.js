@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { THEME } from '../theme'
 
 import { MainScreen } from '../screens/MainScreen'
@@ -10,7 +10,7 @@ import { CreateScreen } from '../screens/CreateScreen'
 import { AboutScreen } from '../screens/AboutScreen'
 
 
-const Stack = createStackNavigator()
+const Stack = createNativeStackNavigator()
 
 function RootStack() {
 

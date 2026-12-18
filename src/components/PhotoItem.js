@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Image, Button, Alert, TouchableWithoutFeedback, Modal, TouchableOpacity } from 'react-native';
-import ImageViewer from 'react-native-image-zoom-viewer';
+import { View, Text, StyleSheet, Image, Button, Alert, TouchableWithoutFeedback, TouchableOpacity } from 'react-native';
+import ImageView from 'react-native-image-viewing';
 import { THEME } from '../theme';
 import * as Sharing from 'expo-sharing';
 import { AntDesign } from '@expo/vector-icons';
 import { saveItems } from '../redux/actions/itemsActions';
 
 export const PhotoItem = ({item, image, deletePhoto, id}) => {
-const images = image.map(el => ({url: el}));
+const images = image.map(el => ({uri: el}));
 const [modalVisible, setModalVisible] = useState(false);
 const [saveResult, setSaveResult] = useState('');
 const [showResult, setShowResult] = useState(false);
@@ -65,7 +65,7 @@ function saveHandler () {
                     <AntDesign name="save" size={40} color="black" />
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.actionButton} onPress={sharingHandler} >
-                    <AntDesign name="sharealt" size={40} color="black" />
+                    <AntDesign name="share-alt" size={40} color="black" />
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.actionButton} onPress={removeHandler} >
                     <AntDesign name="delete" size={40} color="black" />
@@ -74,14 +74,12 @@ function saveHandler () {
               {showResult && <Text style={styles.result}>
                   {saveResult}
               </Text>}
-              <Modal
-                animationType="slide"
-                transparent={true}
+              <ImageView
                 visible={modalVisible}
+                images={images}
+                imageIndex={id}
                 onRequestClose={modalOffHandler}
-              >
-                  <ImageViewer imageUrls={images} index={id} saveToLocalByLongPress={false}/>
-              </Modal>
+              />
             </View>
         </TouchableWithoutFeedback>
     )
